@@ -16,6 +16,7 @@
     "rls:check": "node --env-file=.env.local scripts/rls-check.mjs"
   },
   "dependencies": {
+    "@supabase/ssr": "^0.12.7",
     "@supabase/supabase-js": "^2.119.2",
     "next": "16.3.6",
     "react": "19.2.8",
