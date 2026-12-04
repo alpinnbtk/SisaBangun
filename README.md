@@ -57,7 +57,7 @@ flowchart TB
     subgraph NX["Next.js"]
         SC[Server Components]
         SA[Server Actions + Zod]
-        MW[Middleware: protects /admin]
+        MW[Proxy: refreshes session, guards /admin]
     end
     subgraph SB["Supabase"]
         DB[(Postgres + RLS)]
@@ -82,7 +82,7 @@ sisabangun/
 │   ├── components/          # UI components
 │   ├── lib/                 # Supabase clients, WhatsApp link builder, utils
 │   ├── types/               # shared & generated DB types
-│   └── middleware.ts        # auth guard for /admin
+│   └── proxy.ts             # session refresh + guard for /admin
 ├── supabase/
 │   ├── migrations/          # schema + RLS policies (source of truth)
 │   └── seed.sql             # dummy data for local development

@@ -60,7 +60,7 @@
 | Day | Task                                                                                                      | Output                                |
 | --- | --------------------------------------------------------------------------------------------------------- | ------------------------------------- |
 | 19  | Supabase Auth (email + password) for the admin; **disable public sign-ups**                               | Admin login page                      |
-| 20  | Protect `/admin/*` with middleware; session refresh; logout                                               | `src/middleware.ts`                   |
+| 20  | Protect `/admin/*` with middleware; session refresh; logout                                               | `src/proxy.ts`                        |
 | 21  | Admin item list with one-tap status toggle (Tersedia → Dipesan → Terjual)                                 | `src/app/admin/page.tsx`              |
 | 22  | Create-item form with Server Actions + Zod validation; RLS policy allowing writes only for the admin user | `src/app/admin/items/new/`, migration |
 | 23  | Edit item + soft delete (`deleted_at`)                                                                    | Edit/delete flow                      |

@@ -52,3 +52,16 @@ Re-run after every migration that touches grants, policies, or new tables.
 - Storage bucket and its policies not created yet.
 - No security headers yet.
 - Supabase's default API rate limits only; no app-level rate limiting.
+
+## Admin authentication
+
+- Public sign-ups disabled (local `config.toml` + cloud dashboard); verified via `POST /auth/v1/signup`.
+- Minimum password length 12 (cloud).
+- Two guards for `/admin/*`, each calls `getUser()` (verified with Supabase Auth, never `getSession()`):
+  1. `src/proxy.ts`: runs before rendering, refreshes the session, redirects to login.
+  2. `src/app/admin/(protected)/layout.tsx`: second line of defense if the proxy is bypassed.
+- Login errors are deliberately vague ("Email atau password salah").
+- `?next=` is validated by `safeNextPath()` (only `/admin...`) both on the page and in the
+  Server Action, to prevent open redirects. Unit tested.
+- Session refresh verified locally with `jwt_expiry = 60`: with the proxy the cookie rotates
+  and the user stays logged in; without it the session is eventually revoked.
