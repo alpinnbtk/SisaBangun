@@ -7,11 +7,12 @@ const initialState: LoginState = { error: null };
 
 const inputClass = "mt-1 block min-h-11 w-full rounded-lg border bg-white px-3 text-base";
 
-export function LoginForm() {
+export function LoginForm({ next }: { next: string }) {
   const [state, formAction, pending] = useActionState(login, initialState);
 
   return (
     <form action={formAction} className="space-y-4">
+      <input type="hidden" name="next" value={next} />
       <label className="block text-sm font-medium">
         Email
         <input name="email" type="email" autoComplete="username" required className={inputClass} />

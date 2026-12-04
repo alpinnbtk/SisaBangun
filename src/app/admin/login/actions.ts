@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
+import { safeNextPath } from "@/lib/auth/next-path";
 
 export type LoginState = { error: string | null };
 
@@ -21,5 +22,5 @@ export async function login(_prev: LoginState, formData: FormData): Promise<Logi
     return { error: "Email atau password salah." };
   }
 
-  redirect("/admin");
+  redirect(safeNextPath(String(formData.get("next") ?? "")));
 }
