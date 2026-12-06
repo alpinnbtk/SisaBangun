@@ -1,8 +1,73 @@
-export default function AdminHomePage() {
+import type { Metadata } from "next";
+import Image from "next/image";
+import { getAdminItems } from "@/lib/admin-items";
+import { STATUS_LABEL, formatQuantity } from "@/lib/item-format";
+import { photoUrl } from "@/lib/items";
+import type { ItemStatus } from "@/types/item";
+import { StatusToggle } from "./StatusToggle";
+
+export const metadata: Metadata = { title: "Barang" };
+
+const STATUSES: ItemStatus[] = ["available", "reserved", "sold"];
+
+export default async function AdminHomePage() {
+  const items = await getAdminItems();
+  const counts = Object.fromEntries(
+    STATUSES.map((s) => [s, items.filter((i) => i.status === s).length]),
+  ) as Record<ItemStatus, number>;
+
   return (
-    <section className="space-y-2">
-      <h1 className="text-2xl font-bold">Dashboard</h1>
-      <p className="text-gray-600">Daftar barang dan tombol ubah status dibangun di Hari 21.</p>
+    <section className="space-y-4">
+      <div>
+        <h1 className="text-2xl font-bold">Barang</h1>
+        <p className="text-sm text-gray-500">
+          {STATUSES.map((s) => `${counts[s]} ${STATUS_LABEL[s].toLowerCase()}`).join(" · ")}
+        </p>
+      </div>
+
+      {items.length === 0 ? (
+        <p className="rounded-lg border border-dashed p-8 text-center text-gray-500">
+          Belum ada barang. Form tambah barang dibuat di Hari 22.
+        </p>
+      ) : (
+        <ul className="space-y-3">
+          {items.map((item) => (
+            <li key={item.id} className="space-y-3 rounded-lg border bg-white p-3">
+              <div className="flex gap-3">
+                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded bg-gray-100">
+                  {item.cover && (
+                    <Image
+                      src={photoUrl(item.cover.storage_path)}
+                      alt=""
+                      fill
+                      sizes="64px"
+                      className="object-cover"
+                    />
+                  )}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-xs text-gray-500">
+                    {item.code} · {item.category.name}
+                  </p>
+                  <p className="truncate font-semibold">{item.title}</p>
+                  <p className="text-sm text-gray-600">
+                    Stok: {formatQuantity(item.quantity, item.unit)}
+                  </p>
+                </div>
+                <a
+                  href={`/barang/${item.slug}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="self-start text-sm text-green-700 underline"
+                >
+                  Lihat
+                </a>
+              </div>
+              <StatusToggle itemId={item.id} title={item.title} status={item.status} />
+            </li>
+          ))}
+        </ul>
+      )}
     </section>
   );
 }
