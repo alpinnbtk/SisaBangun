@@ -23,7 +23,21 @@ export type Database = {
           }
         },"public": {
           Tables: {
-            "categories": {
+            "admins": {
+                  Row: {
+                    "created_at": string,"user_id": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "created_at"?: string,"user_id": string
+                  }
+                  Update: {
+                    "created_at"?: string,"user_id"?: string
+                  }
+                  Relationships: [
+                    
+                  ]
+                },"categories": {
                   Row: {
                     "created_at": string,"id": number,"name": string,"slug": string,"sort_order": number
                   }
@@ -83,7 +97,9 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            [_ in never]: never
+            "is_admin":
+{ Args: Record<PropertyKey, never>; Returns: boolean
+                           }
           }
           Enums: {
             "item_condition": "good"|"usable"|"needs_repair","item_status": "available"|"reserved"|"sold","item_unit": "buah"|"m2"|"meter"|"lonjor"

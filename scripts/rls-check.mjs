@@ -137,6 +137,20 @@ const checks = [
       return [r.status >= 400, `${r.status} ${r.data?.code ?? ""}`];
     },
   ],
+  [
+    "READ admins table: denied",
+    async () => {
+      const r = await api("GET", "admins?select=user_id");
+      return [denied(r), `${r.status} ${r.data?.code ?? ""}`];
+    },
+  ],
+  [
+    "RPC is_admin as anon: denied",
+    async () => {
+      const r = await api("POST", "rpc/is_admin", {});
+      return [denied(r), `${r.status} ${r.data?.code ?? ""}`];
+    },
+  ],
 
   // ---------- Integrity ----------
   [
