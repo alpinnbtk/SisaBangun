@@ -77,7 +77,7 @@ isOneToOne: false
                   }
                   ComputedFields: never
                   Insert: {
-                    "category_id": number,"code"?: string,"condition": Database["public"]['Enums']["item_condition"],"created_at"?: string,"deleted_at"?: string | null,"description"?: string | null,"id"?: string,"location_area": string,"price_per_unit"?: number | null,"quantity": number,"slug": string,"sold_at"?: string | null,"status"?: Database["public"]['Enums']["item_status"],"title": string,"unit": Database["public"]['Enums']["item_unit"],"updated_at"?: string
+                    "category_id": number,"code"?: string,"condition": Database["public"]['Enums']["item_condition"],"created_at"?: string,"deleted_at"?: string | null,"description"?: string | null,"id"?: string,"location_area": string,"price_per_unit"?: number | null,"quantity": number,"slug"?: string,"sold_at"?: string | null,"status"?: Database["public"]['Enums']["item_status"],"title": string,"unit": Database["public"]['Enums']["item_unit"],"updated_at"?: string
                   }
                   Update: {
                     "category_id"?: number,"code"?: string,"condition"?: Database["public"]['Enums']["item_condition"],"created_at"?: string,"deleted_at"?: string | null,"description"?: string | null,"id"?: string,"location_area"?: string,"price_per_unit"?: number | null,"quantity"?: number,"slug"?: string,"sold_at"?: string | null,"status"?: Database["public"]['Enums']["item_status"],"title"?: string,"unit"?: Database["public"]['Enums']["item_unit"],"updated_at"?: string
