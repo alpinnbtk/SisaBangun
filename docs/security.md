@@ -65,3 +65,12 @@ Re-run after every migration that touches grants, policies, or new tables.
   Server Action, to prevent open redirects. Unit tested.
 - Session refresh verified locally with `jwt_expiry = 60`: with the proxy the cookie rotates
   and the user stays logged in; without it the session is eventually revoked.
+
+  ## Admin authorization
+
+- Column-level `GRANT INSERT` to authenticated: id, code, slug, status, timestamps excluded.
+  New items always start `available`; code and slug come from the database.
+- Policy "Admins can insert items": `with check is_admin()`. Blocked inserts fail loudly
+  with 42501 (unlike blocked updates, which affect 0 rows silently).
+- Form input validated with Zod in the Server Action; unknown fields are stripped.
+  Browser validation (`required`, `inputMode`) is UX only.
